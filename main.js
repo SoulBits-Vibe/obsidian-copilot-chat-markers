@@ -975,9 +975,17 @@ class CopilotChatMarkerPlugin extends Plugin {
     );
 
     for (const view of views) {
-      let historyButton = view.querySelector('button[title="Chat History"]');
+      let historyButton = view.querySelector(
+        'button[aria-label="Chat history" i], button[title="Chat History" i]'
+      );
       if (!historyButton) {
         historyButton = view.querySelector("svg.lucide-history")?.closest("button");
+      }
+      if (!historyButton) {
+        // Copilot 4.2+: header has Back / Chats / New chat, no history button.
+        historyButton =
+          view.querySelector('button[aria-label="New chat" i]') ||
+          view.querySelector("svg.lucide-message-circle-plus")?.closest("button");
       }
       if (!historyButton?.parentElement) continue;
       const parent = historyButton.parentElement;

@@ -4,11 +4,10 @@ A small desktop companion plugin for Obsidian Copilot Agent.
 
 Maintained by [SoulBits Vibe](https://github.com/SoulBits-Vibe).
 
-It adds a marker chooser beside Copilot's **Chat History** button. Choosing a
-marker:
+It adds a marker chooser to the Copilot Agent chat header. Choosing a marker:
 
 1. prefixes the active chat title with its icon;
-2. keeps the marked title visible in Copilot Chat History; and
+2. keeps the marked title visible in Copilot's chat list; and
 3. quietly adds the marker meaning to the next message sent to the agent.
 
 The visible user message and saved Markdown transcript are not modified by the
@@ -23,15 +22,15 @@ Copilot. It does not use Obsidian's search index or Miyo.
 
 ### Marker chooser
 
-The marker chooser sits beside Copilot's **Chat History** button.
+The marker chooser sits in the Copilot Agent chat header.
 
-![Marker chooser beside the Copilot Chat History button](assets/marker-chooser.png)
+<img src="assets/marker-chooser.png" width="420" alt="Marker chooser open in the Copilot chat header">
 
 ### Marked chat titles
 
-Markers remain visible in open tabs and Copilot's Recent Chats list.
+Markers remain visible in the chat title and Copilot's Recent chats list.
 
-![Marker icons in Copilot chat tabs and Recent Chats](assets/marked-chat-history.png)
+<img src="assets/marked-chat-history.png" width="420" alt="Marker icons in Copilot's Recent chats list">
 
 ## Default markers
 
@@ -64,8 +63,9 @@ work in the marker field.
 This plugin does not modify Copilot's installed files. It uses Copilot v4's
 live Agent session manager. If that internal interface changes, the plugin
 stops title/context integration, leaves chats untouched, and reports the
-compatibility problem in its settings. A ribbon button remains available when
-Copilot's toolbar markup changes.
+compatibility problem in its settings. The chooser sits in Copilot's chat
+header beside **New chat** (Copilot 4.2). A ribbon button remains available when Copilot's
+toolbar markup changes.
 
 Marker state is stored in this plugin's own `data.json`, keyed to the Copilot
 backend session. Removing or disabling this plugin does not delete chats.
